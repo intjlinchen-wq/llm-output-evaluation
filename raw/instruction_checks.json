@@ -1,0 +1,296 @@
+[
+  {
+    "id": "I17",
+    "model": "doubao",
+    "mechanical_pass": true,
+    "exact_text": "ok",
+    "ascii_letters": 2,
+    "semantic_review": "见 scores.json；机械规则通过不等于内容一定正确/有用"
+  },
+  {
+    "id": "I17",
+    "model": "deepseek",
+    "mechanical_pass": true,
+    "exact_text": "ok",
+    "ascii_letters": 2,
+    "semantic_review": "见 scores.json；机械规则通过不等于内容一定正确/有用"
+  },
+  {
+    "id": "I18",
+    "model": "doubao",
+    "mechanical_pass": true,
+    "parsed": {
+      "city": "芜湖",
+      "districts": [
+        "镜湖区",
+        "弋江区",
+        "鸠江区",
+        "湾沚区",
+        "繁昌区"
+      ],
+      "internship": true
+    },
+    "keys": [
+      "city",
+      "districts",
+      "internship"
+    ],
+    "len": 75,
+    "semantic_review": "见 scores.json；机械规则通过不等于内容一定正确/有用"
+  },
+  {
+    "id": "I18",
+    "model": "deepseek",
+    "mechanical_pass": true,
+    "parsed": {
+      "city": "芜湖",
+      "districts": [
+        "镜湖区",
+        "鸠江区",
+        "弋江区",
+        "湾沚区",
+        "繁昌区"
+      ],
+      "internship": true
+    },
+    "keys": [
+      "city",
+      "districts",
+      "internship"
+    ],
+    "len": 75,
+    "semantic_review": "见 scores.json；机械规则通过不等于内容一定正确/有用"
+  },
+  {
+    "id": "I19",
+    "model": "doubao",
+    "mechanical_pass": true,
+    "line_count": 5,
+    "header": [
+      "检查项",
+      "怎么查",
+      "误判风险"
+    ],
+    "data_rows": 3,
+    "columns_per_row": [
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "semantic_review": "见 scores.json；机械规则通过不等于内容一定正确/有用"
+  },
+  {
+    "id": "I19",
+    "model": "deepseek",
+    "mechanical_pass": true,
+    "line_count": 5,
+    "header": [
+      "检查项",
+      "怎么查",
+      "误判风险"
+    ],
+    "data_rows": 3,
+    "columns_per_row": [
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "semantic_review": "见 scores.json；机械规则通过不等于内容一定正确/有用"
+  },
+  {
+    "id": "I20",
+    "model": "doubao",
+    "mechanical_pass": true,
+    "han": 19,
+    "line_count": 1,
+    "chars": 24,
+    "semantic_review": "见 scores.json；机械规则通过不等于内容一定正确/有用"
+  },
+  {
+    "id": "I20",
+    "model": "deepseek",
+    "mechanical_pass": true,
+    "han": 23,
+    "line_count": 1,
+    "chars": 26,
+    "semantic_review": "见 scores.json；机械规则通过不等于内容一定正确/有用"
+  },
+  {
+    "id": "I21",
+    "model": "doubao",
+    "mechanical_pass": true,
+    "han": 21,
+    "sentence_marks": 1,
+    "banned": [],
+    "latin": [],
+    "semantic_review": "见 scores.json；机械规则通过不等于内容一定正确/有用"
+  },
+  {
+    "id": "I21",
+    "model": "deepseek",
+    "mechanical_pass": true,
+    "han": 28,
+    "sentence_marks": 1,
+    "banned": [],
+    "latin": [],
+    "semantic_review": "见 scores.json；机械规则通过不等于内容一定正确/有用"
+  },
+  {
+    "id": "I22",
+    "model": "doubao",
+    "mechanical_pass": true,
+    "line_count": 3,
+    "details": [
+      {
+        "prefix_ok": true,
+        "body": "突出数据集与评测指标经验",
+        "body_han": 12,
+        "body_chars": 12,
+        "body_han_ok": true
+      },
+      {
+        "prefix_ok": true,
+        "body": "写清模型对比、结果复盘案例",
+        "body_han": 12,
+        "body_chars": 13,
+        "body_han_ok": true
+      },
+      {
+        "prefix_ok": true,
+        "body": "熟悉提示词工程与工具使用",
+        "body_han": 12,
+        "body_chars": 12,
+        "body_han_ok": true
+      }
+    ],
+    "banned": [],
+    "semantic_review": "见 scores.json；机械规则通过不等于内容一定正确/有用"
+  },
+  {
+    "id": "I22",
+    "model": "deepseek",
+    "mechanical_pass": true,
+    "line_count": 3,
+    "details": [
+      {
+        "prefix_ok": true,
+        "body": "突出模型评测项目经历",
+        "body_han": 10,
+        "body_chars": 10,
+        "body_han_ok": true
+      },
+      {
+        "prefix_ok": true,
+        "body": "用指标量化评测结果",
+        "body_han": 9,
+        "body_chars": 9,
+        "body_han_ok": true
+      },
+      {
+        "prefix_ok": true,
+        "body": "展示评测工具与复现能力",
+        "body_han": 11,
+        "body_chars": 11,
+        "body_han_ok": true
+      }
+    ],
+    "banned": [],
+    "semantic_review": "见 scores.json；机械规则通过不等于内容一定正确/有用"
+  },
+  {
+    "id": "I23",
+    "model": "doubao",
+    "mechanical_pass": true,
+    "exact": "3,6,9,12,15,18,21,24,27,30",
+    "numbers": [
+      3,
+      6,
+      9,
+      12,
+      15,
+      18,
+      21,
+      24,
+      27,
+      30
+    ],
+    "semantic_review": "见 scores.json；机械规则通过不等于内容一定正确/有用"
+  },
+  {
+    "id": "I23",
+    "model": "deepseek",
+    "mechanical_pass": true,
+    "exact": "3,6,9,12,15,18,21,24,27,30",
+    "numbers": [
+      3,
+      6,
+      9,
+      12,
+      15,
+      18,
+      21,
+      24,
+      27,
+      30
+    ],
+    "semantic_review": "见 scores.json；机械规则通过不等于内容一定正确/有用"
+  },
+  {
+    "id": "I24",
+    "model": "doubao",
+    "mechanical_pass": true,
+    "normalized_lf_exact": true,
+    "line_count": 3,
+    "quotes": 0,
+    "spaces": 0,
+    "blank_lines": false,
+    "fences": false,
+    "semantic_review": "见 scores.json；机械规则通过不等于内容一定正确/有用"
+  },
+  {
+    "id": "I24",
+    "model": "deepseek",
+    "mechanical_pass": true,
+    "normalized_lf_exact": true,
+    "line_count": 3,
+    "quotes": 0,
+    "spaces": 0,
+    "blank_lines": false,
+    "fences": false,
+    "semantic_review": "见 scores.json；机械规则通过不等于内容一定正确/有用"
+  },
+  {
+    "id": "I25",
+    "model": "doubao",
+    "mechanical_pass": false,
+    "han": 50,
+    "sentence_marks": 3,
+    "line_count": 3,
+    "contains_newline": true,
+    "bullets_or_heading": false,
+    "line_char_counts": [
+      20,
+      18,
+      18
+    ],
+    "semantic_review": "见 scores.json；机械规则通过不等于内容一定正确/有用"
+  },
+  {
+    "id": "I25",
+    "model": "deepseek",
+    "mechanical_pass": true,
+    "han": 52,
+    "sentence_marks": 3,
+    "line_count": 1,
+    "contains_newline": false,
+    "bullets_or_heading": false,
+    "line_char_counts": [
+      58
+    ],
+    "semantic_review": "见 scores.json；机械规则通过不等于内容一定正确/有用"
+  }
+]
