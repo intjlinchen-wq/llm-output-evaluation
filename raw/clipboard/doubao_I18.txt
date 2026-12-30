@@ -1,0 +1,1 @@
+{"city":"芜湖","districts":["镜湖区","弋江区","鸠江区","湾沚区","繁昌区"],"internship":true}
