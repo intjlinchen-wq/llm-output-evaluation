@@ -1,0 +1,183 @@
+{
+  "schema_version": "1.0",
+  "evaluation_date": "2026-12-30",
+  "timezone": "Asia/Shanghai",
+  "n_prompts": 25,
+  "n_responses": 50,
+  "categories": {
+    "事实类": 8,
+    "逻辑推理类": 8,
+    "指令遵守类": 9
+  },
+  "models": {
+    "doubao": {
+      "label": "豆包（桌面端·快速模式）",
+      "n": 25,
+      "total": 196,
+      "max": 200,
+      "mean": 7.84,
+      "rate": 98.0,
+      "full_score_count": 22,
+      "dimensions": {
+        "accuracy": {
+          "score": 48,
+          "max": 50,
+          "rate": 96.0
+        },
+        "no_hallucination": {
+          "score": 50,
+          "max": 50,
+          "rate": 100.0
+        },
+        "instruction_following": {
+          "score": 49,
+          "max": 50,
+          "rate": 98.0
+        },
+        "readability": {
+          "score": 49,
+          "max": 50,
+          "rate": 98.0
+        }
+      },
+      "categories": {
+        "事实类": {
+          "score": 64,
+          "max": 64,
+          "rate": 100.0,
+          "mean": 8.0
+        },
+        "逻辑推理类": {
+          "score": 61,
+          "max": 64,
+          "rate": 95.3,
+          "mean": 7.625
+        },
+        "指令遵守类": {
+          "score": 71,
+          "max": 72,
+          "rate": 98.6,
+          "mean": 7.889
+        }
+      },
+      "distribution": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 1,
+        "7": 2,
+        "8": 22
+      }
+    },
+    "deepseek": {
+      "label": "DeepSeek（网页端）",
+      "n": 25,
+      "total": 199,
+      "max": 200,
+      "mean": 7.96,
+      "rate": 99.5,
+      "full_score_count": 24,
+      "dimensions": {
+        "accuracy": {
+          "score": 50,
+          "max": 50,
+          "rate": 100.0
+        },
+        "no_hallucination": {
+          "score": 50,
+          "max": 50,
+          "rate": 100.0
+        },
+        "instruction_following": {
+          "score": 50,
+          "max": 50,
+          "rate": 100.0
+        },
+        "readability": {
+          "score": 49,
+          "max": 50,
+          "rate": 98.0
+        }
+      },
+      "categories": {
+        "事实类": {
+          "score": 63,
+          "max": 64,
+          "rate": 98.4,
+          "mean": 7.875
+        },
+        "逻辑推理类": {
+          "score": 64,
+          "max": 64,
+          "rate": 100.0,
+          "mean": 8.0
+        },
+        "指令遵守类": {
+          "score": 72,
+          "max": 72,
+          "rate": 100.0,
+          "mean": 8.0
+        }
+      },
+      "distribution": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 1,
+        "8": 24
+      }
+    }
+  },
+  "gap": {
+    "deepseek_minus_doubao": 3,
+    "per_response": 0.12
+  },
+  "paired_item_outcomes": {
+    "持平": 21,
+    "豆包更高": 1,
+    "DeepSeek更高": 3
+  },
+  "partial_credit_responses": [
+    {
+      "题号": "F07",
+      "模型": "DeepSeek（网页端）",
+      "总分": 7,
+      "扣分维度": "可读性",
+      "问题类型": "冗余/失焦风险"
+    },
+    {
+      "题号": "R09",
+      "模型": "豆包（桌面端·快速模式）",
+      "总分": 6,
+      "扣分维度": "准确性、可读性",
+      "问题类型": "非核心计算错误；公式转义异常"
+    },
+    {
+      "题号": "R14",
+      "模型": "豆包（桌面端·快速模式）",
+      "总分": 7,
+      "扣分维度": "准确性",
+      "问题类型": "单位表述错误"
+    },
+    {
+      "题号": "I25",
+      "模型": "豆包（桌面端·快速模式）",
+      "总分": 7,
+      "扣分维度": "指令遵从",
+      "问题类型": "显式换行约束违反"
+    }
+  ],
+  "notes": [
+    "分数为单人量表评分；争议事实用公开资料交叉核对，非双评一致性研究。",
+    "事实、推理随机配对；推理题沿用原编号R09–R16；指令层固定为I17–I25。",
+    "两入口均为带自动联网/思考等产品默认能力，不可解释为裸模型或同参数对比。",
+    "0例确认的编造式幻觉仅代表25题、单次、该日快照。"
+  ]
+}
