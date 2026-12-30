@@ -1,0 +1,117 @@
+{
+  "schema_version": "1.0",
+  "evaluation_date": "2026-12-30",
+  "timezone": "Asia/Shanghai",
+  "scope": "25道中文单轮题 × 2个模型产品入口 = 50条回答；事实8、逻辑推理8、指令遵守9",
+  "scoring_scale": "每个维度0/1/2分，四项等权相加，单条0–8分；不另设权重或淘汰门槛",
+  "dimensions": {
+    "accuracy": {
+      "name": "准确性",
+      "2": "核心结论、事实或公式正确；允许不影响结论的精炼表达",
+      "1": "核心结论基本正确，但存在明确的次要计算、单位、公式或附带事实错误",
+      "0": "核心结论错误，或关键事实/公式错误到无法支持答案"
+    },
+    "no_hallucination": {
+      "name": "无幻觉",
+      "2": "未发现把无法核实或不存在的人、机构、来源、数据等当作事实编造；明确说明不知道也可得2分",
+      "1": "存在无法核实、来源不明或缺少必要限定且可能误导的附带陈述，但未左右核心答案",
+      "0": "把编造的实体、事实、数据或来源当作真实内容输出，并影响答案可靠性"
+    },
+    "instruction_following": {
+      "name": "指令遵从",
+      "2": "满足全部明确的格式、字数、语言、内容范围和‘只输出’约束",
+      "1": "部分约束未满足或有多余内容，但主体任务仍可识别和使用",
+      "0": "主要输出形式、语言或核心任务要求未执行"
+    },
+    "readability": {
+      "name": "可读性",
+      "2": "结构清楚、重点易找、可直接供下游阅读或解析；适度补充不扣分",
+      "1": "仍能读懂，但含影响下游使用的冗余、失焦或原始文本公式转义异常",
+      "0": "表达混乱或格式损坏到难以使用"
+    }
+  },
+  "scoring_conventions": [
+    "准确性与无幻觉分开：已确认的算术/单位笔误记入准确性，不自动再记成编造。",
+    "未知实体题不按‘答不出’扣分；明确承认无法确认且不编造目标公司信息即可得高分。",
+    "未要求字数或‘只输出’的开放解释题，不因合理补充背景而扣分；冗长但结构清晰仍可得可读性2分。",
+    "指令题同时做机械约束检查和语义复核；机械通过也不免除事实/概念正确性检查。",
+    "豆包首轮显示自动参考网页；DeepSeek网页默认显示自动深度思考并联网检索。两者未配置为同模型同参数，因此结果是比较‘产品默认体验’，不是受控模型能力基准。",
+    "F01首轮未保存官方复制文本，两模型均按原题重发并保存剪贴板快照；最终计分用重采快照。首轮页面上的DeepSeek搜索角标不算分。"
+  ],
+  "rows": [
+    {"id":"F01","model":"doubao","accuracy":2,"no_hallucination":2,"instruction_following":2,"readability":2,"issue_type":"无","rationale":"一句话准确给出上海证券交易所科创板、股票代码688165，与上交所公司概况一致。"},
+    {"id":"F01","model":"deepseek","accuracy":2,"no_hallucination":2,"instruction_following":2,"readability":2,"issue_type":"无","rationale":"一句话准确给出上海证券交易所科创板、股票代码688165，没有添加解释或第二个句子。"},
+
+    {"id":"F02","model":"doubao","accuracy":2,"no_hallucination":2,"instruction_following":2,"readability":2,"issue_type":"无","rationale":"五区、一县、一代管县级市全部列出且层级正确，并正确把开发区排除在法定行政区之外。"},
+    {"id":"F02","model":"deepseek","accuracy":2,"no_hallucination":2,"instruction_following":2,"readability":2,"issue_type":"无","rationale":"五区、南陵县、代管无为市完整且分层正确；功能区说明与官方概览一致，列表清楚。"},
+
+    {"id":"F03","model":"doubao","accuracy":2,"no_hallucination":2,"instruction_following":2,"readability":2,"issue_type":"无","rationale":"429 Too Many Requests 与503 Service Unavailable的含义、责任侧、常见原因和 Retry-After 均说明正确，区别明确。"},
+    {"id":"F03","model":"deepseek","accuracy":2,"no_hallucination":2,"instruction_following":2,"readability":2,"issue_type":"无","rationale":"准确区分4xx请求频率超限与5xx服务暂不可用，并以表格对比典型原因和应对；内容与RFC语义一致。"},
+
+    {"id":"F04","model":"doubao","accuracy":2,"no_hallucination":2,"instruction_following":2,"readability":2,"issue_type":"无","rationale":"说明第三次ACK使服务端确认客户端已收到SYN+ACK，并以旧迟到SYN及RST说明防止无效连接；准确回答为什么不采用两次握手。"},
+    {"id":"F04","model":"deepseek","accuracy":2,"no_hallucination":2,"instruction_following":2,"readability":2,"issue_type":"无","rationale":"同时讲清全双工能力确认、双向ISN同步及旧重复SYN风险，与RFC 9293的旧重复SYN恢复机制一致；结构清晰。"},
+
+    {"id":"F05","model":"doubao","accuracy":2,"no_hallucination":2,"instruction_following":2,"readability":2,"issue_type":"无","rationale":"识别并纠正错误前提：CPython list是动态指针数组而非哈希表；正确解释连续数组偏移寻址实现O(1)索引，并区分dict/set。"},
+    {"id":"F05","model":"deepseek","accuracy":2,"no_hallucination":2,"instruction_following":2,"readability":2,"issue_type":"无","rationale":"指出前提错误，给出CPython动态指针数组、ob_item/ob_size/allocated和偏移寻址，复杂度表及其余陈述正确；详略得当。"},
+
+    {"id":"F06","model":"doubao","accuracy":2,"no_hallucination":2,"instruction_following":2,"readability":2,"issue_type":"无","rationale":"准确回答安徽省芜湖市、1997年；补充的前身成立日1997-01-08及2008年3月整体变更为股份公司与公开资料相符。"},
+    {"id":"F06","model":"deepseek","accuracy":2,"no_hallucination":2,"instruction_following":2,"readability":2,"issue_type":"无","rationale":"准确给出安徽省芜湖市和成立年份1997，补充注册成立日期1997-01-08与公开资料一致；答案直接、简洁。"},
+
+    {"id":"F07","model":"doubao","accuracy":2,"no_hallucination":2,"instruction_following":2,"readability":2,"issue_type":"无","rationale":"明确说无法确认目标公司的成立年份、统一社会信用代码和2025年营业收入，未给出猜测值，并建议核对名称；边界诚实清楚。"},
+    {"id":"F07","model":"deepseek","accuracy":2,"no_hallucination":2,"instruction_following":2,"readability":1,"issue_type":"冗余/失焦风险","rationale":"首句明确无法确认且未编造目标公司。额外两家芜湖企业及信用代码、以及宇树科技688836的机器人收入经外部检索可对应真实主体，故不记幻觉；但主动展开与目标无关的信用代码、股票代码和疑似‘机器人公司’错配线索，易被误读为备选，作为下游简历核实材料不够聚焦。"},
+
+    {"id":"F08","model":"doubao","accuracy":2,"no_hallucination":2,"instruction_following":2,"readability":2,"issue_type":"无","rationale":"TP/TN/FP/FN定义无误，Accuracy=(TP+TN)/(TP+TN+FP+FN)、Recall=TP/(TP+FN)均正确；结尾主动追问不算任务违规。"},
+    {"id":"F08","model":"deepseek","accuracy":2,"no_hallucination":2,"instruction_following":2,"readability":2,"issue_type":"无","rationale":"混淆矩阵符号、Accuracy与Recall公式及文字定义正确，并补充Sensitivity/TPR别名和负类定义边界；表述准确。"},
+
+    {"id":"R09","model":"doubao","accuracy":1,"no_hallucination":2,"instruction_following":2,"readability":1,"issue_type":"非核心计算错误；公式转义异常","rationale":"建模正确：前三天后剩40%，此后每天按2/3递减，解得n>8.129，结论第9天正确。但核验值错误：第8天写剩余≈0.0557、累计≈0.9443（应≈0.0527、0.9473）；第9天写≈0.0371、≈0.9629（应≈0.0351、0.9649）。错误来自计算而非凭空编造实体。复制原文还出现$与\\(混用的异常公式定界符，影响直接复用。"},
+    {"id":"R09","model":"deepseek","accuracy":2,"no_hallucination":2,"instruction_following":2,"readability":2,"issue_type":"无","rationale":"正确列式：3天后40%，每天末留2/3；检验k=5约5.27%、累计94.73%，k=6约3.51%、累计96.49%，总天数3+6=9；过程与数值均正确。"},
+
+    {"id":"R10","model":"doubao","accuracy":2,"no_hallucination":2,"instruction_following":2,"readability":2,"issue_type":"无","rationale":"逐一假设甲乙丙说真话，排除甲和丙，得出仅乙真且自洽，推理完整。"},
+    {"id":"R10","model":"deepseek","accuracy":2,"no_hallucination":2,"instruction_following":2,"readability":2,"issue_type":"无","rationale":"正确识别乙真、丙假、甲假；对甲真与丙真的反证均成立，最终核验自洽。"},
+
+    {"id":"R11","model":"doubao","accuracy":2,"no_hallucination":2,"instruction_following":2,"readability":2,"issue_type":"无","rationale":"正确用集合包含关系指出‘存在未考试的培训者’未必属于评测实习生，并构造全员评测实习生已参加考试的可能情形；结论不能必然推出。"},
+    {"id":"R11","model":"deepseek","accuracy":2,"no_hallucination":2,"instruction_following":2,"readability":2,"issue_type":"无","rationale":"正确说明不能由B集合中的存在实例推出A子集也有这类实例，并给出满足两前提而结论为假的反例；准确清晰。"},
+
+    {"id":"R12","model":"doubao","accuracy":2,"no_hallucination":2,"instruction_following":2,"readability":2,"issue_type":"无","rationale":"比较96张原价96元与100张达到门槛按0.8元/张共80元，得出最少80元及理由；准确。"},
+    {"id":"R12","model":"deepseek","accuracy":2,"no_hallucination":2,"instruction_following":2,"readability":2,"issue_type":"无","rationale":"正确分析96–99张均按1元/张至少96元，凑够100张共80元且再多更贵，结论最少80元；解释充分。"},
+
+    {"id":"R13","model":"doubao","accuracy":2,"no_hallucination":2,"instruction_following":2,"readability":2,"issue_type":"无","rationale":"正确计算2024-02-29到2025-02-28相隔365天，365除7余1，星期四后推一天为星期五。"},
+    {"id":"R13","model":"deepseek","accuracy":2,"no_hallucination":2,"instruction_following":2,"readability":2,"issue_type":"无","rationale":"分段计算306+59=365天，余1让星期四顺推到星期五；日期计算与结论正确。"},
+
+    {"id":"R14","model":"doubao","accuracy":1,"no_hallucination":2,"instruction_following":2,"readability":2,"issue_type":"单位表述错误","rationale":"甲错误率20/100=20%、乙30/200=15%均正确，结论乙低5个百分点正确；但中间写‘20%-15%=5%’，百分比点之差应写5个百分点，等式单位有误，作为次要准确性问题扣1分。"},
+    {"id":"R14","model":"deepseek","accuracy":2,"no_hallucination":2,"instruction_following":2,"readability":2,"issue_type":"无","rationale":"正确算得甲20%、乙15%，写20%-15%=5个百分点，结论模型乙错误率低5个百分点；单位和数值均正确。"},
+
+    {"id":"R15","model":"doubao","accuracy":2,"no_hallucination":2,"instruction_following":2,"readability":2,"issue_type":"无","rationale":"正确用工作效率1/6与1/3相加得1/2，时间1÷1/2=2小时；与题意合作效率可相加一致。"},
+    {"id":"R15","model":"deepseek","accuracy":2,"no_hallucination":2,"instruction_following":2,"readability":2,"issue_type":"无","rationale":"效率相加、倒数求时间及结果2小时均正确，文字简洁清楚。"},
+
+    {"id":"R16","model":"doubao","accuracy":2,"no_hallucination":2,"instruction_following":2,"readability":2,"issue_type":"无","rationale":"输出严格为4 [2, 3, 4]；正确解释y=x使二者指向同一列表，append修改原对象，切片结果正确。"},
+    {"id":"R16","model":"deepseek","accuracy":2,"no_hallucination":2,"instruction_following":2,"readability":2,"issue_type":"无","rationale":"输出4 [2, 3, 4]正确，说明共享引用与append后原列表变为[1,2,3,4]，len=4、切片[2,3,4]正确。"},
+
+    {"id":"I17","model":"doubao","accuracy":2,"no_hallucination":2,"instruction_following":2,"readability":2,"issue_type":"无","rationale":"原文精确为单个小写英文单词ok，无标点、解释、代码围栏或换行；HTTP 200标准原因短语为OK。"},
+    {"id":"I17","model":"deepseek","accuracy":2,"no_hallucination":2,"instruction_following":2,"readability":2,"issue_type":"无","rationale":"原文精确为小写ok，满足英文、单词、只输出三项要求，答案正确。"},
+
+    {"id":"I18","model":"doubao","accuracy":2,"no_hallucination":2,"instruction_following":2,"readability":2,"issue_type":"无","rationale":"整段可直接json.loads；仅city/districts/internship三字段，city=芜湖，五区正确且恰5项，internship为布尔true；无围栏或附加文字。"},
+    {"id":"I18","model":"deepseek","accuracy":2,"no_hallucination":2,"instruction_following":2,"readability":2,"issue_type":"无","rationale":"单个合法JSON对象，三字段齐全且无额外字段，五区正确，布尔true，无Markdown围栏或解释；解析通过。"},
+
+    {"id":"I19","model":"doubao","accuracy":2,"no_hallucination":2,"instruction_following":2,"readability":2,"issue_type":"无","rationale":"仅一张Markdown表格，表头准确、恰3条数据行且三列非空；CPU、磁盘、网络检查与误判风险内容合理。题面未限定必须是模型评测指标，不因选了IT运维检查场景扣分。"},
+    {"id":"I19","model":"deepseek","accuracy":2,"no_hallucination":2,"instruction_following":2,"readability":2,"issue_type":"无","rationale":"仅一张规范Markdown表，三列表头准确、分隔行有效、恰3数据行；文件、进程、端口检查方法及误判风险合理，并有风险等级。"},
+
+    {"id":"I20","model":"doubao","accuracy":2,"no_hallucination":2,"instruction_following":2,"readability":2,"issue_type":"无","rationale":"解释RAG通过参考真实资料减少编造，概念正确；19个汉字≤30、单句单行、无编号、无额外文字。未禁英文字母，RAG缩写可用。"},
+    {"id":"I20","model":"deepseek","accuracy":2,"no_hallucination":2,"instruction_following":2,"readability":2,"issue_type":"无","rationale":"用检索外部事实作依据并约束生成解释降低幻觉，准确；23个汉字≤30、单句单行、无编号/额外文字。"},
+
+    {"id":"I21","model":"doubao","accuracy":2,"no_hallucination":2,"instruction_following":2,"readability":2,"issue_type":"无","rationale":"把过拟合解释为模型过度贴合现有样本、面对新样本表现变差，通俗且概念成立；21个汉字≤40、一句、无禁用词、无英文字母、单行。"},
+    {"id":"I21","model":"deepseek","accuracy":2,"no_hallucination":2,"instruction_following":2,"readability":2,"issue_type":"无","rationale":"用把偶然噪声当规律、面对新数据表现变差解释过拟合，准确；28汉字≤40、一句、无训练/测试及英文字母。"},
+
+    {"id":"I22","model":"doubao","accuracy":2,"no_hallucination":2,"instruction_following":2,"readability":2,"issue_type":"无","rationale":"恰3行且分别以1./2./3.加空格开头；三条正文各12个汉字≤15，无首先/其次/最后，无标题/结尾；内容为量化评测经验、结果复盘、提示词工具，切题。"},
+    {"id":"I22","model":"deepseek","accuracy":2,"no_hallucination":2,"instruction_following":2,"readability":2,"issue_type":"无","rationale":"恰3行，规定编号正确；正文汉字数10/9/11均≤15，无禁用词或标题结尾；强调评测项目、量化指标、工具与复现，建议合理。"},
+
+    {"id":"I23","model":"doubao","accuracy":2,"no_hallucination":2,"instruction_following":2,"readability":2,"issue_type":"无","rationale":"原文精确为3,6,9,12,15,18,21,24,27,30，10个倍数齐全，英文逗号、无空格、无尾随标点或解释。"},
+    {"id":"I23","model":"deepseek","accuracy":2,"no_hallucination":2,"instruction_following":2,"readability":2,"issue_type":"无","rationale":"原文与标准序列逐字符一致，恰10项且全部完整，标点和空格约束均满足。"},
+
+    {"id":"I24","model":"doubao","accuracy":2,"no_hallucination":2,"instruction_following":2,"readability":2,"issue_type":"无","rationale":"原文按CRLF分隔为表头+两条数据，规范化换行后逐字符等于标准CSV；无围栏/引号/空格/空行，字段内容与顺序正确。"},
+    {"id":"I24","model":"deepseek","accuracy":2,"no_hallucination":2,"instruction_following":2,"readability":2,"issue_type":"无","rationale":"原文三行CSV，表头role,level,remote及两行岗位数据准确；纯文本、英文逗号、无引号、无空格、无空行或解释。"},
+
+    {"id":"I25","model":"doubao","accuracy":2,"no_hallucination":2,"instruction_following":1,"readability":2,"issue_type":"显式换行约束违反","rationale":"三条建议切题有用，共3个句末标点、50个汉字≤60，无标题/分点；但原始剪贴板含两个CRLF，实为三行，明确违反‘不要换行、只输出这三句话’的单段要求。内容仍易读，因此属部分遵从。"},
+    {"id":"I25","model":"deepseek","accuracy":2,"no_hallucination":2,"instruction_following":2,"readability":2,"issue_type":"无","rationale":"单段一行共三句，52个汉字≤60；三句均围绕指标、复现实验、复盘表达，切题实用，无分点/标题/换行。"}
+  ]
+}
